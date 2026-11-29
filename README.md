@@ -4,7 +4,7 @@ TOS 应用仓库说明：Citadel 的容器化部署与应用中心打包准备�
 
 ## 应用简介
 
-Citadel 是一个可在自有 NAS 上运行的容器应用。
+Citadel 是一个集成 Web、邮件和群组协作服务的自托管协作套件。
 
 - 上游项目：https://www.citadel.org/
 - Docker 镜像：citadeldotorg/citadel:v17947067
@@ -22,14 +22,14 @@ Citadel 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name citadel --restart unless-stopped -e TZ=Asia/Shanghai citadeldotorg/citadel:v17947067
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+TOS 将容器 Web 端口 80 映射为 10194、HTTPS 443 映射为 10195，并保留 SMTP 25、IMAP 143 和 Citadel 原生协议 504 的独立端口。`/citadel-data` 使用 `citadel_data` 持久化卷，保存邮件、账户和系统配置。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- 官方数据目录：`/citadel-data`。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -52,3 +52,4 @@ docker run -d --name citadel --restart unless-stopped -e TZ=Asia/Shanghai citade
 - README.md：项目说明与双架构部署说明。
 - pp-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
+

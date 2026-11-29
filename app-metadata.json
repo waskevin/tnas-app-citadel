@@ -8,6 +8,7 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Citadel container application prepared for TerraMaster TOS",
+  "description": "Citadel self-hosted groupware with Web, mail and collaboration services, using persistent /citadel-data storage.",
   "submission_status": "not_submitted"
 }
+

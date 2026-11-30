@@ -45,7 +45,6 @@ TOS 将容器 Web 端口 80 映射为 10194、HTTPS 443 映射为 10195，并保
 - 上游：https://www.citadel.org/
 - 镜像：https://hub.docker.com/r/citadeldotorg/citadel
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。

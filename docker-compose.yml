@@ -2,5 +2,16 @@ services:
   citadel:
     image: citadeldotorg/citadel:v17947067
     restart: unless-stopped
+    ports:
+      - "10194:80/tcp"
+      - "10195:443/tcp"
+      - "10025:25/tcp"
+      - "10143:143/tcp"
+      - "10504:504/tcp"
     environment:
       TZ: Asia/Shanghai
+    volumes:
+      - citadel_data:/citadel-data
+
+volumes:
+  citadel_data:
